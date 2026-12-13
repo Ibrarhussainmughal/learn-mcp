@@ -17,7 +17,7 @@ Bootcamp skills available in my Claude project: `build-mcp-server`, `build-mcp-a
 
 | Check | Passed? | What I read |
 | --- | --- | --- |
-| 1. Git and GitHub | Pending (forked, cloned and synced; commit, tag and push still to do) | |
+| 1. Git and GitHub | yes |
 | 2. The terminal | Yes. All tools print a version. A variable set with `$env:` lives only in that PowerShell window's session, not the whole computer, so a new window doesn't have it | Nothing needed |
 | 3. Reading TypeScript | Yes. 2.5 fails `int()`, so validation returns the error before any request; `await` waits for the `fetch` promise; a 404 gives "Stock service answered 404" because `res.ok` is false. Answer 1 was in my own words; answers 2 and 3 matched the README's answers, so I answered a follow-up in my own words, with a hint: without `await`, `res` holds the Promise, not the response, so `res.ok` is `undefined` and `if (!res.ok)` is true; the function would wrongly report "Stock service answered undefined" | To read: [14.8 Async and await, "What does `await` do?"](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/async-and-await/#what-does-await-do) |
 | 4. HTTP, JSON and APIs | Yes. Status `HTTP/2 200` (it worked), `content-type` is `application/json`, `default_branch` is `main`, and a missing repo gives `404 Not Found` | Nothing needed |
