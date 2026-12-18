@@ -1,6 +1,8 @@
 import { exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 
+const PROTOCOL_VERSION = "2026-07-28";
+
 // Sends one tools/call for greet straight into our Worker's fetch handler.
 async function callGreet(name: string, id: number): Promise<string> {
   const response = await exports.default.fetch("http://example.com/mcp", {
@@ -8,13 +10,24 @@ async function callGreet(name: string, id: number): Promise<string> {
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
-      "MCP-Protocol-Version": "2025-06-18",
+      "MCP-Protocol-Version": PROTOCOL_VERSION,
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": "greet",
     },
     body: JSON.stringify({
       jsonrpc: "2.0",
       id,
       method: "tools/call",
-      params: { name: "greet", arguments: { name } },
+      params: {
+        name: "greet",
+        arguments: { name },
+        // There is no handshake in this spec, so every request describes its own client.
+        _meta: {
+          "io.modelcontextprotocol/protocolVersion": PROTOCOL_VERSION,
+          "io.modelcontextprotocol/clientInfo": { name: "stateless-test", version: "1.0.0" },
+          "io.modelcontextprotocol/clientCapabilities": {},
+        },
+      },
     }),
   });
   expect(response.status).toBe(200);
